@@ -1,0 +1,680 @@
+/* กำหนดตัวแปรชุดสีตามแบรนด์ Good Day Coffee */
+:root {
+    --bg-primary: #FAF3EA;      /* Warm Cream - พื้นหลังหลัก */
+    --bg-secondary: #EFE5D8;    /* Soft Latte - พื้นหลังรอง */
+    --bg-white: #FFFFFF;
+    --text-primary: #4E2A14;    /* Dark Roast - ข้อความหลัก */
+    --text-secondary: #7A5C48;  /* Mocha Brown - ข้อความรอง */
+    --accent-brown: #6F3A18;    /* Espresso Accent - ปุ่มกดหลัก */
+    --accent-brown-hover: #52290F;
+    --accent-green: #668033;    /* Matcha Green - สีเน้นจุดเด่น */
+    --accent-amber: #F5B041;    /* Warm Amber - สีเน้นโปรโมชั่น */
+    --accent-amber-hover: #E09B2D;
+    --shadow-sm: 0 4px 12px rgba(78, 42, 20, 0.06);
+    --shadow-md: 0 10px 25px rgba(78, 42, 20, 0.12);
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --transition: all 0.3s ease;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand-name, .btn {
+    font-family: 'Prompt', sans-serif;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Buttons & Hover Effects */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 1.05rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-brown);
+    color: var(--bg-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-brown-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(111, 58, 24, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--accent-brown);
+    color: var(--accent-brown);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-brown);
+    color: var(--bg-white);
+    transform: translateY(-3px);
+}
+
+.btn-amber {
+    background-color: var(--accent-amber);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.btn-amber:hover {
+    background-color: var(--accent-amber-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(245, 176, 65, 0.4);
+}
+
+.btn-green {
+    background-color: var(--accent-green);
+    color: var(--bg-white);
+}
+
+.btn-green:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.badge-green {
+    background-color: rgba(102, 128, 51, 0.15);
+    color: var(--accent-green);
+}
+
+.badge-brown {
+    background-color: rgba(111, 58, 24, 0.12);
+    color: var(--accent-brown);
+}
+
+.badge-amber {
+    background-color: rgba(245, 176, 65, 0.25);
+    color: var(--text-primary);
+}
+
+/* 1. Sticky Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(250, 243, 234, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(78, 42, 20, 0.08);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 76px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    height: 52px;
+    width: auto;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.logo-link:hover .nav-logo {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.brand-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-item {
+    font-family: 'Prompt', sans-serif;
+    font-weight: 500;
+    color: var(--text-primary);
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-brown);
+    transition: var(--transition);
+}
+
+.nav-item:hover {
+    color: var(--accent-brown);
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-btn span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* 2. Hero Section */
+.hero-section {
+    padding: 32px 0 60px;
+}
+
+.hero-banner-wrapper {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.hero-banner {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.hero-banner-wrapper:hover .hero-banner {
+    transform: scale(1.015);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+/* Section Header Shared */
+.section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 48px;
+}
+
+.section-header h2 {
+    font-size: 2.1rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* 3. Brand Highlights */
+.highlights-section {
+    padding: 72px 0;
+    background-color: var(--bg-secondary);
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.highlight-card {
+    background-color: var(--bg-primary);
+    padding: 36px 28px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.highlight-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.icon-box {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 20px;
+    background-color: var(--bg-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.icon-box img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.highlight-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.highlight-card p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+/* 4. Menu Showcase (Product Grid) */
+.menu-section {
+    padding: 80px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--bg-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-img-wrap {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--bg-secondary);
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img-wrap img {
+    transform: scale(1.06);
+}
+
+.product-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--bg-white);
+}
+
+.tag-matcha {
+    background-color: var(--accent-green);
+}
+
+.tag-organic {
+    background-color: var(--accent-brown);
+}
+
+.product-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+}
+
+.product-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--bg-secondary);
+}
+
+.price {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-brown);
+}
+
+/* 5. Promotion Section */
+.promotion-section {
+    padding: 60px 0 80px;
+    background-color: var(--bg-secondary);
+}
+
+.promo-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    align-items: center;
+}
+
+.promo-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.promo-content {
+    padding: 48px;
+}
+
+.promo-content h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.promo-detail {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.promo-period {
+    background-color: var(--bg-primary);
+    padding: 12px 18px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent-amber);
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+}
+
+/* 6. Footer */
+.footer {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.footer-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--bg-white);
+    padding: 2px;
+}
+
+.footer h3, .footer h4 {
+    color: var(--bg-white);
+    margin-bottom: 14px;
+}
+
+.footer-logo-wrap h3 {
+    margin-bottom: 0;
+}
+
+.footer p, .footer li {
+    color: rgba(250, 243, 234, 0.8);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer a {
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    color: var(--accent-amber);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid rgba(250, 243, 234, 0.12);
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--bg-primary);
+    padding: 36px 28px;
+    border-radius: var(--radius-md);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.modal-content h3 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+#selectedMenuText {
+    font-weight: 600;
+    color: var(--accent-brown);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.modal-subtext {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Responsive Design (Tablet & Mobile) */
+@media (max-width: 992px) {
+    .highlights-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .promo-box {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-content {
+        padding: 36px 28px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-primary);
+        flex-direction: column;
+        padding: 24px 20px;
+        gap: 18px;
+        border-bottom: 1px solid rgba(78, 42, 20, 0.1);
+        box-shadow: var(--shadow-md);
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .section-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .highlights-grid,
+    .product-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
